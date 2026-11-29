@@ -3,13 +3,8 @@ spring:
     name: notification-service
 
   config:
-    import: "configserver:http://localhost:8888"
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
 
-  eureka:
-    client:
-      service-url:
-        defaultZone: http://localhost:8761/eureka/
-     
   resilience4j:
     circuitbreaker:
       instances:
@@ -18,17 +13,15 @@ spring:
           sliding-window-size: 5
           minimum-number-of-calls: 5
           failure-rate-threshold: 50
-
           wait-duration-in-open-state: 10s
           permitted-number-of-calls-in-half-open-state: 2
-
           automatic-transition-from-open-to-half-open-enabled: true
 
   mail:
-    host: ${MAIL_HOST}
-    port: ${MAIL_PORT:587}
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -39,9 +32,12 @@ spring:
           timeout: 10000
           writetimeout: 10000
 
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
 app:
   site-name: UserSpace
   mail:
-    from: ${MAIL_FROM}
-
-
+    from: ${MAIL_FROM:noreply@example.com}
